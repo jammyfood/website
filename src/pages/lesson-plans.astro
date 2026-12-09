@@ -1,20 +1,30 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import plans from '../data/lesson-plans.json';
+const base = import.meta.env.BASE_URL;
 ---
-<Layout title="Lesson plans" active="lessons">
-  <section class="simple-page sparse-page lesson-page">
-    <h1>Lesson plans</h1>
-    <button type="button" class="lesson-button" id="lesson-button">Book a lesson <span aria-hidden="true">↗</span></button>
-    <audio id="lesson-audio" preload="none" src="https://www.myinstants.com/media/sounds/asian-gong-music.mp3"></audio>
+<Layout title="Lesson plans" active="lessons" description="Elementary general music lesson plans by Jamily Lee, with learning objectives, activities, assessments, and teaching reflections.">
+  <section class="simple-page lesson-page" aria-labelledby="lesson-title">
+    <header class="lesson-index-heading">
+      <h1 id="lesson-title">Lesson plans</h1>
+      <p>Elementary general music lessons that bring listening, movement, and creative expression into the classroom.</p>
+    </header>
+    <div class="lesson-collection">
+      <div class="lesson-collection-heading"><h2>Selected lesson plans</h2><span>Fall 2026</span></div>
+      <div class="lesson-grid">
+        {plans.map(plan => (
+          <article class="lesson-card">
+            <div class="lesson-card-meta"><span>{plan.grade}</span><time datetime={plan.isoDate}>{plan.date}</time></div>
+            <h3><a href={`${base}lesson-plans/${plan.slug}/`}>{plan.title}</a></h3>
+            <p class="lesson-summary">{plan.summary}</p>
+            <ul class="lesson-focus" aria-label="Learning focus">{plan.focus.map(item => <li>{item}</li>)}</ul>
+            <div class="lesson-card-footer">
+              <a class="lesson-link" href={`${base}lesson-plans/${plan.slug}/`} aria-label={`Read lesson plan: ${plan.title}`}>Read lesson plan <span aria-hidden="true">→</span></a>
+              <span class="lesson-duration">{plan.duration}</span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
   </section>
 </Layout>
-<script>
-  const button = document.querySelector<HTMLButtonElement>('#lesson-button');
-  const audio = document.querySelector<HTMLAudioElement>('#lesson-audio');
-  button?.addEventListener('click', () => {
-    if (!audio) return;
-    audio.pause();
-    audio.currentTime = 0;
-    void audio.play().catch(() => {});
-  });
-</script>

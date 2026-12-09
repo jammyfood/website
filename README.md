@@ -1,22 +1,38 @@
-# Jamily Lee — Minimal website
+# Jamily Lee — Music Education Portfolio
 
-Four-tab Astro portfolio: **About me**, **Philosophy**, **Resume**, and **Lesson plans**, with the original site preserved under `/old/`.
+A four-tab Astro portfolio: **About me**, **Philosophy**, **Resume**, and **Lesson plans**. The lesson collection includes two complete teaching plans, with individual web pages, teaching-slide links, standards, observations, and print/save-to-PDF support.
 
-## Latest changes
+## Run locally
 
-- Removed the phone number and its telephone link from the resume. The public contact method is email, with Instagram and YouTube in the footer.
-- Added two fully linked academic references below the Teaching Philosophy, with restrained formatting and hanging indents.
-- Kept the entire original portrait visible (`object-fit: contain`, natural aspect ratio), sized at up to 280px on desktop and up to 224px on phones. It stacks above the biography on smaller screens.
-- Preserved the previous resume layout, including the corrected Elemental Music date of October 2025–June 2026, the four-page navigation, matcha accent, and archived site at `/old/`.
-
-## Update an existing checkout
-
-In your project directory:
+Use a recent Node.js 22 LTS release (22.19 or newer is recommended for the locked dependencies).
 
 ```bash
-unzip -o ~/Downloads/jamily-lee-contact-references-portrait.zip -d .
-npm install
+npm ci
 npm run dev
 ```
 
-The archive overwrites matching files but does not delete unrelated files from the existing directory. Requires Node.js 22.12 or later. To publish changes, use your repository's GitHub Pages deployment workflow.
+To create and preview the production site:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Update an existing checkout
+
+This is a complete replacement source archive, not an incremental patch. Extract it to a new directory, or back up/commit your existing work and remove the obsolete files before extracting over your checkout. In particular, ZIP extraction does not delete files that are absent from the new archive.
+
+From the root of the existing checkout, after backing it up:
+
+```bash
+rm -rf src/pages/old public/old src/layouts/LegacyLayout.astro src/styles/legacy.css src/pages/matcha-maker.astro
+rm -f src/components/GluckFeature.astro src/components/Matcha.astro src/components/SeasonalFlowers.astro src/components/Strawberry.astro
+rm -f public/grocery-note.webp public/jamily-note.jpg public/melon-note.webp public/pizza-note.webp public/strawberry-matcha.png local-preview-do-not-package.html
+unzip -o ~/Downloads/jamily-lee-professional-site.zip -d .
+npm ci
+npm run build
+```
+
+Commit the updated files **and deletions** and push to `main` to publish through the existing GitHub Pages workflow. The custom domain and deployment configuration are unchanged.
+
+Lesson content lives in `src/data/lesson-plans.json`; the index and individual pages use shared site styles. Print a lesson from its individual page to save a PDF using your browser.

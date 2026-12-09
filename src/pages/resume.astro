@@ -112,7 +112,7 @@ const teaching = [
   },
   {
     title: 'Private Lessons Teacher',
-    dates: 'November 2021–present',
+    dates: 'November 2020–present',
     details: [
       'Teach beginner and intermediate students violin and piano',
       'Help younger students with note reading, basic rhythms, singing notes, and how to hold the violin and bow',
@@ -150,6 +150,17 @@ const teaching = [
           <div class="resume-item-heading"><h3>The King’s Academy</h3><span class="resume-date">Class of 2024</span></div>
           <p class="resume-summary">High school diploma</p>
         </article>
+      </div>
+    </section>
+
+    <section class="resume-section" aria-labelledby="resume-teaching">
+      <h2 id="resume-teaching">Teaching Experience</h2>
+      <div class="resume-section-content">
+        {teaching.map(item => <article class="resume-item">
+          <div class="resume-item-heading"><h3>{item.title}</h3><span class="resume-date">{item.dates}</span></div>
+          {item.roles && <p class="resume-roles">{item.roles.join(' · ')}</p>}
+          <ul>{item.details.map(detail => <li>{detail}</li>)}</ul>
+        </article>)}
       </div>
     </section>
 
@@ -202,17 +213,6 @@ const teaching = [
           <div class="resume-item-heading"><h3>Golden Classical Music Awards International Competition</h3><span class="resume-date">December 2022</span></div>
           <p class="resume-summary">First prize</p>
         </article>
-      </div>
-    </section>
-
-    <section class="resume-section" aria-labelledby="resume-work">
-      <h2 id="resume-work">Work</h2>
-      <div class="resume-section-content">
-        {teaching.map(item => <article class="resume-item">
-          <div class="resume-item-heading"><h3>{item.title}</h3><span class="resume-date">{item.dates}</span></div>
-          {item.roles && <p class="resume-roles">{item.roles.join(' · ')}</p>}
-          <ul>{item.details.map(detail => <li>{detail}</li>)}</ul>
-        </article>)}
       </div>
     </section>
   </div>

@@ -1,5 +1,6 @@
 /* Jamily Lee — a restrained, type-led design. */
 :root {
+  font-size: 125%;
   font-family: "EB Garamond", Georgia, "Times New Roman", serif;
   font-synthesis: none;
   color-scheme: light;
@@ -32,13 +33,13 @@ figure, h1, h2, h3, p { margin: 0; }
   gap: 28px;
   border-bottom: 1px solid var(--line);
 }
-.wordmark { font-size: 14px; font-weight: 600; letter-spacing: -.025em; white-space: nowrap; }
+.wordmark { font-size: 17.5px; font-weight: 600; letter-spacing: -.025em; white-space: nowrap; }
 .primary-nav { display: flex; align-items: center; gap: clamp(15px, 2.3vw, 28px); }
 .primary-nav a {
   display: block;
   padding: 17px 0 16px;
   color: var(--secondary);
-  font-size: 11.5px;
+  font-size: 14.375px;
   line-height: 1.5;
   white-space: nowrap;
   border-bottom: 1px solid transparent;
@@ -50,21 +51,21 @@ main { min-height: calc(100svh - 99px); }
 
 /* About: one portrait, the supplied biography, and two performances. */
 .page-heading { padding: 49px 0 28px; }
-h1 { font-size: clamp(30px, 3.9vw, 42px); font-weight: 500; line-height: 1.2; letter-spacing: -.045em; }
-h2 { font-size: 19px; font-weight: 500; line-height: 1.35; letter-spacing: -.025em; }
+h1 { font-size: clamp(37.5px, 4.875vw, 52.5px); font-weight: 500; line-height: 1.2; letter-spacing: -.045em; }
+h2 { font-size: 23.75px; font-weight: 500; line-height: 1.35; letter-spacing: -.025em; }
 .about-grid { display: grid; grid-template-columns: minmax(255px, .82fr) minmax(0, 1.18fr); gap: clamp(30px, 4.8vw, 58px); align-items: start; }
 .portrait { width: min(100%, 280px); margin: 0; background: transparent; }
 .portrait img { display: block; width: 100%; height: auto; aspect-ratio: 1365 / 2048; object-fit: contain; object-position: center; }
 .about-copy { max-width: 63ch; }
-.about-copy p { margin-bottom: 17px; font-size: 13.8px; line-height: 1.76; color: #4b555e; }
+.about-copy p { margin-bottom: 17px; font-size: 17.25px; line-height: 1.76; color: #4b555e; }
 .about-copy p:last-child { margin-bottom: 0; }
 .performances-section { padding: 71px 0 77px; }
 .section-heading { margin-bottom: 21px; }
 .videos-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
 .video-frame { aspect-ratio: 16 / 9; background: var(--blue); overflow: hidden; }
 .video-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
-.video-label { display: flex; align-items: center; gap: 7px; width: max-content; margin-top: 9px; font-size: 11px; color: var(--secondary); }
-.video-label span { font-size: 12px; }
+.video-label { display: flex; align-items: center; gap: 7px; width: max-content; margin-top: 9px; font-size: 13.75px; color: var(--secondary); }
+.video-label span { font-size: 15px; }
 .video-label:hover { color: var(--pink); }
 
 /* Reading pages use a single text column without decoration or hero copy. */
@@ -72,11 +73,11 @@ h2 { font-size: 19px; font-weight: 500; line-height: 1.35; letter-spacing: -.025
 .philosophy-page { max-width: 770px; }
 .philosophy-page h1 { margin-bottom: 28px; }
 .philosophy-copy { max-width: 70ch; }
-.philosophy-copy p { margin-bottom: 20px; font-size: 14px; line-height: 1.85; color: #4b555e; }
+.philosophy-copy p { margin-bottom: 20px; font-size: 17.5px; line-height: 1.85; color: #4b555e; }
 .philosophy-copy p:last-child { margin-bottom: 0; }
 .philosophy-references { max-width: 70ch; margin-top: 39px; }
-.philosophy-references h2 { margin-bottom: 15px; font-size: 14px; font-weight: 600; letter-spacing: 0; }
-.philosophy-references p { margin-bottom: 14px; padding-left: 1.45em; text-indent: -1.45em; font-size: 12.4px; line-height: 1.75; color: #59646d; overflow-wrap: anywhere; }
+.philosophy-references h2 { margin-bottom: 15px; font-size: 17.5px; font-weight: 600; letter-spacing: 0; }
+.philosophy-references p { margin-bottom: 14px; padding-left: 1.45em; text-indent: -1.45em; font-size: 15.5px; line-height: 1.75; color: #59646d; overflow-wrap: anywhere; }
 .philosophy-references p:last-child { margin-bottom: 0; }
 .philosophy-references a { text-decoration: underline; text-decoration-color: #d9b9c4; text-underline-offset: 2px; }
 .philosophy-references a:hover { color: var(--pink); }
@@ -90,7 +91,7 @@ h2 { font-size: 19px; font-weight: 500; line-height: 1.35; letter-spacing: -.025
   gap: 19px;
   border-top: 1px solid var(--line);
   color: var(--secondary);
-  font-size: 10.5px;
+  font-size: 13.125px;
 }
 .footer-links { display: flex; align-items: center; gap: 19px; }
 .footer-links a:hover { color: var(--pink); }
@@ -102,35 +103,35 @@ h2 { font-size: 19px; font-weight: 500; line-height: 1.35; letter-spacing: -.025
 /* Resume: retain the existing two-column format, but reduce visual hierarchy and repeated rules. */
 .resume-page { max-width: 1000px; padding: 51px 0 81px; }
 .resume-intro { padding-bottom: 36px; }
-.resume-intro h1 { font-size: clamp(30px, 3.7vw, 39px); font-weight: 500; line-height: 1.22; letter-spacing: -.045em; }
+.resume-intro h1 { font-size: clamp(37.5px, 4.625vw, 48.75px); font-weight: 500; line-height: 1.22; letter-spacing: -.045em; }
 .resume-intro h1 span { color: inherit; }
-.resume-subtitle { margin: 5px 0 12px; font-size: 13px; line-height: 1.5; color: var(--secondary); }
-.resume-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; font-size: 11.5px; color: var(--secondary); }
+.resume-subtitle { margin: 5px 0 12px; font-size: 16.25px; line-height: 1.5; color: var(--secondary); }
+.resume-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; font-size: 14.375px; color: var(--secondary); }
 .resume-contact a { overflow-wrap: anywhere; }
 .resume-contact a:hover { color: var(--pink); }
 .resume-section { display: grid; grid-template-columns: minmax(152px, 188px) minmax(0, 1fr); gap: clamp(24px, 4vw, 55px); padding: 25px 0 5px; border-top: 1px solid var(--line); }
-.resume-section > h2 { max-width: 185px; margin: 0; font-size: 15px; line-height: 1.45; font-weight: 600; letter-spacing: -.015em; }
+.resume-section > h2 { max-width: 185px; margin: 0; font-size: 18.75px; line-height: 1.45; font-weight: 600; letter-spacing: -.015em; }
 .resume-section-content { min-width: 0; }
 .resume-item { margin-bottom: 22px; }
 .resume-item:last-child { margin-bottom: 16px; }
 .resume-item-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 9px 22px; }
-.resume-item h3 { margin: 0; font-size: 13.8px; line-height: 1.5; font-weight: 600; letter-spacing: -.015em; }
-.resume-date { max-width: 245px; flex-shrink: 0; font-size: 11px; line-height: 1.65; color: var(--subtle); text-align: right; }
-.resume-roles { margin: 2px 0 6px; font-size: 12.2px; line-height: 1.65; font-style: italic; color: var(--secondary); }
-.resume-summary { margin-top: 5px; font-size: 12.6px; line-height: 1.65; color: #59646d; }
+.resume-item h3 { margin: 0; font-size: 17.25px; line-height: 1.5; font-weight: 600; letter-spacing: -.015em; }
+.resume-date { max-width: 245px; flex-shrink: 0; font-size: 13.75px; line-height: 1.65; color: var(--subtle); text-align: right; }
+.resume-roles { margin: 2px 0 6px; font-size: 15.25px; line-height: 1.65; font-style: italic; color: var(--secondary); }
+.resume-summary { margin-top: 5px; font-size: 15.75px; line-height: 1.65; color: #59646d; }
 .resume-item ul { margin: 6px 0 0; padding: 0 0 0 17px; color: #59646d; }
-.resume-item li { margin: 0 0 5px; padding: 0 0 0 1px; font-size: 12.6px; line-height: 1.67; }
-.resume-item li::marker { color: #a7b0b7; font-size: 10px; }
+.resume-item li { margin: 0 0 5px; padding: 0 0 0 1px; font-size: 15.75px; line-height: 1.67; }
+.resume-item li::marker { color: #a7b0b7; font-size: 12.5px; }
 .resume-teacher-columns { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 31px; padding-bottom: 17px; }
-.resume-small-heading { margin-bottom: 9px; font-size: 12.5px; font-weight: 600; }
-.resume-teacher { display: flex; align-items: baseline; justify-content: space-between; gap: 9px 13px; margin-bottom: 8px; font-size: 12.5px; line-height: 1.65; color: #59646d; }
+.resume-small-heading { margin-bottom: 9px; font-size: 15.625px; font-weight: 600; }
+.resume-teacher { display: flex; align-items: baseline; justify-content: space-between; gap: 9px 13px; margin-bottom: 8px; font-size: 15.625px; line-height: 1.65; color: #59646d; }
 .resume-teacher .resume-date { max-width: 145px; }
-.resume-masterclasses { font-size: 12.5px; line-height: 1.75; color: #59646d; }
+.resume-masterclasses { font-size: 15.625px; line-height: 1.75; color: #59646d; }
 
 @media (max-width: 790px) {
   .site-shell { width: calc(100% - 54px); }
   .about-grid { gap: 30px; }
-  .about-copy p { font-size: 13.2px; }
+  .about-copy p { font-size: 16.5px; }
   .resume-section { grid-template-columns: 150px minmax(0, 1fr); gap: 25px; }
   .resume-item-heading { display: block; }
   .resume-item-heading .resume-date { display: block; text-align: left; margin-top: 1px; }
@@ -143,42 +144,42 @@ h2 { font-size: 19px; font-weight: 500; line-height: 1.35; letter-spacing: -.025
 @media (max-width: 640px) {
   .site-shell { width: calc(100% - 36px); }
   .site-header { display: block; padding-top: 9px; min-height: 0; }
-  .wordmark { display: inline-block; font-size: 13px; line-height: 1.45; }
+  .wordmark { display: inline-block; font-size: 16.25px; line-height: 1.45; }
   .primary-nav { gap: 19px; margin-top: 4px; overflow-x: auto; scrollbar-width: none; }
   .primary-nav::-webkit-scrollbar { display: none; }
-  .primary-nav a { padding: 6px 0 8px; font-size: 10.5px; }
+  .primary-nav a { padding: 6px 0 8px; font-size: 13.125px; }
   main { min-height: calc(100svh - 126px); }
   .page-heading { padding: 34px 0 19px; }
-  h1 { font-size: 33px; }
+  h1 { font-size: 41.25px; }
   .about-grid { grid-template-columns: 1fr; gap: 24px; }
   .portrait { width: min(100%, 224px); }
   .portrait img { height: auto; object-fit: contain; }
   .about-copy { max-width: 100%; }
-  .about-copy p { margin-bottom: 14px; font-size: 13.5px; line-height: 1.77; }
+  .about-copy p { margin-bottom: 14px; font-size: 16.875px; line-height: 1.77; }
   .performances-section { padding: 53px 0 63px; }
   .section-heading { margin-bottom: 16px; }
   .videos-grid { grid-template-columns: 1fr; gap: 25px; }
   .simple-page { padding: 36px 0 65px; }
   .philosophy-page h1 { margin-bottom: 23px; }
-  .philosophy-copy p { font-size: 13.5px; line-height: 1.8; margin-bottom: 18px; }
+  .philosophy-copy p { font-size: 16.875px; line-height: 1.8; margin-bottom: 18px; }
   .philosophy-references { margin-top: 32px; }
-  .philosophy-references p { font-size: 12px; line-height: 1.7; }
+  .philosophy-references p { font-size: 15px; line-height: 1.7; }
   .site-footer { min-height: 50px; gap: 13px; justify-content: center; }
   .footer-links { gap: 13px; }
 
   .resume-page { padding: 36px 0 63px; }
   .resume-intro { padding-bottom: 27px; }
-  .resume-intro h1 { font-size: 30px; }
+  .resume-intro h1 { font-size: 37.5px; }
   .resume-section { display: block; padding-top: 19px; }
-  .resume-section > h2 { max-width: none; margin-bottom: 17px; font-size: 15px; }
+  .resume-section > h2 { max-width: none; margin-bottom: 17px; font-size: 18.75px; }
   .resume-item { margin-bottom: 17px; }
   .resume-item:last-child { margin-bottom: 13px; }
   .resume-teacher-columns { gap: 15px; }
 }
 @media (max-width: 365px) {
   .primary-nav { gap: 12px; }
-  .primary-nav a { font-size: 10px; }
-  .footer-links { gap: 10px; font-size: 10px; }
+  .primary-nav a { font-size: 12.5px; }
+  .footer-links { gap: 10px; font-size: 12.5px; }
   .site-footer { gap: 10px; }
 
 }

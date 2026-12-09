@@ -1,30 +1,51 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import plans from '../data/lesson-plans.json';
 const base = import.meta.env.BASE_URL;
+const plans = [
+  { title: 'Classical Music: Meet the Orchestral Families', grade: 'Kindergarten', date: 'December 3, 2026', isoDate: '2026-12-03', file: 'orchestral-families.docx' },
+  { title: 'Emotions Through Music', grade: 'Transitional kindergarten', date: 'October 22, 2026', isoDate: '2026-10-22', file: 'emotions-through-music.docx' },
+];
 ---
-<Layout title="Lesson plans" active="lessons" description="Elementary general music lesson plans by Jamily Lee, with learning objectives, activities, assessments, and teaching reflections.">
-  <section class="simple-page lesson-page" aria-labelledby="lesson-title">
-    <header class="lesson-index-heading">
+<Layout title="Lesson plans" active="lessons" description="Elementary general music lesson plans by Jamily Lee.">
+  <section class="simple-page lesson-documents" aria-labelledby="lesson-title">
+    <header>
       <h1 id="lesson-title">Lesson plans</h1>
-      <p>Elementary general music lessons that bring listening, movement, and creative expression into the classroom.</p>
+      <p>Elementary general music · Charnock Road Elementary School</p>
     </header>
-    <div class="lesson-collection">
-      <div class="lesson-collection-heading"><h2>Selected lesson plans</h2><span>Fall 2026</span></div>
-      <div class="lesson-grid">
-        {plans.map(plan => (
-          <article class="lesson-card">
-            <div class="lesson-card-meta"><span>{plan.grade}</span><time datetime={plan.isoDate}>{plan.date}</time></div>
-            <h3><a href={`${base}lesson-plans/${plan.slug}/`}>{plan.title}</a></h3>
-            <p class="lesson-summary">{plan.summary}</p>
-            <ul class="lesson-focus" aria-label="Learning focus">{plan.focus.map(item => <li>{item}</li>)}</ul>
-            <div class="lesson-card-footer">
-              <a class="lesson-link" href={`${base}lesson-plans/${plan.slug}/`} aria-label={`Read lesson plan: ${plan.title}`}>Read lesson plan <span aria-hidden="true">→</span></a>
-              <span class="lesson-duration">{plan.duration}</span>
+    <ul class="document-list">
+      {plans.map(plan => (
+        <li>
+          <a class="document-link" href={`${base}lesson-plans/${plan.file}`} download aria-label={`Download ${plan.title} (Word document)`}>
+            <div class="document-info">
+              <h2>{plan.title}</h2>
+              <p>{plan.grade} <span aria-hidden="true">·</span> <time datetime={plan.isoDate}>{plan.date}</time></p>
             </div>
-          </article>
-        ))}
-      </div>
-    </div>
+            <span class="document-action">Download <span class="document-format">.docx</span>
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
   </section>
 </Layout>
+<style>
+  .lesson-documents { max-width: 770px; }
+  header { margin-bottom: 32px; }
+  header p { margin-top: 13px; color: var(--secondary); font-size: 13px; line-height: 1.7; }
+  .document-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .document-list li { border-bottom: 1px solid var(--line); }
+  .document-link { display: flex; align-items: center; justify-content: space-between; gap: 18px 24px; padding: 23px 0; }
+  .document-info { min-width: 0; }
+  .document-info h2 { font-size: 17px; font-weight: 500; line-height: 1.5; }
+  .document-info p { margin-top: 6px; color: var(--secondary); font-size: 12px; line-height: 1.6; }
+  .document-info p span { margin-inline: 3px; }
+  .document-action { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; color: #845366; font-size: 12px; font-weight: 600; }
+  .document-format { font-weight: 400; }
+  .document-link:hover h2 { color: #845366; }
+  .document-link:hover .document-action { text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 640px) {
+    header { margin-bottom: 26px; }
+    .document-link { align-items: flex-start; flex-direction: column; gap: 12px; padding: 20px 0; }
+  }
+</style>

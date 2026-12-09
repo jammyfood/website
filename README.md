@@ -1,6 +1,6 @@
 # Jamily Lee — Music Education Portfolio
 
-A four-tab Astro portfolio: **About me**, **Philosophy**, **Resume**, and **Lesson plans**. The lesson collection includes two complete teaching plans, with individual web pages, teaching-slide links, standards, observations, and print/save-to-PDF support.
+A four-tab Astro portfolio: **About me**, **Philosophy**, **Resume**, and **Lesson plans**. The lesson collection provides direct downloads of two original Word lesson plans.
 
 ## Run locally
 
@@ -28,11 +28,12 @@ From the root of the existing checkout, after backing it up:
 rm -rf src/pages/old public/old src/layouts/LegacyLayout.astro src/styles/legacy.css src/pages/matcha-maker.astro
 rm -f src/components/GluckFeature.astro src/components/Matcha.astro src/components/SeasonalFlowers.astro src/components/Strawberry.astro
 rm -f public/grocery-note.webp public/jamily-note.jpg public/melon-note.webp public/pizza-note.webp public/strawberry-matcha.png local-preview-do-not-package.html
-unzip -o ~/Downloads/jamily-lee-professional-site.zip -d .
+rm -f 'src/pages/lesson-plans/[slug].astro' src/data/lesson-plans.json
+unzip -o ~/Downloads/jamily-lee-simple-lesson-plans.zip -d .
 npm ci
 npm run build
 ```
 
 Commit the updated files **and deletions** and push to `main` to publish through the existing GitHub Pages workflow. The custom domain and deployment configuration are unchanged.
 
-Lesson content lives in `src/data/lesson-plans.json`; the index and individual pages use shared site styles. Print a lesson from its individual page to save a PDF using your browser.
+The original Word lesson plans are stored in `public/lesson-plans/` and linked from `src/pages/lesson-plans.astro`.

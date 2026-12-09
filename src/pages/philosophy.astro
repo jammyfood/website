@@ -16,14 +16,16 @@ import Layout from '../layouts/Layout.astro';
       </section>
       <section class="philosophy-section" aria-labelledby="teaching-reflections-title">
         <h2 id="teaching-reflections-title">Teaching Reflections from 110B</h2>
-        <p>Through teaching at Charnock Road Elementary School, I learned the importance of adapting activities to accommodate students with different abilities. Some students with special needs may benefit from additional attention or tangible learning materials, such as scarves or musical instruments.</p>
-        <p>Students tend to be more engaged with activities that are challenging but still achievable, as a teacher, it is important to find a balance between the two.</p>
-        <p>Providing opportunities for creativity, such as improvising on an assortment of instruments allows students to explore music and express themselves, while encouraging bonding with their peers and the teacher.</p>
-        <p>I realized that people approach music differently. Even at a young age, children already have their own musical preferences, some prefer more mellow instruments while others love the bright sounds of the violin. Therefore, it is important to expose them to different genres and musical experiences.</p>
-        <p>I learned that classroom management does not necessarily mean that every student needs to be completely focused at all times. Students' attention and energy levels can vary from day to day, even when teaching the same group of students. For me, my goal is to always keep 85% to 90% of the students engaged.</p>
-        <p>I learned the importance of being flexible as a teacher and adjusting activities and expectations according to students' responses and needs.</p>
-        <p>Sometimes technology fails! It is important to have a plan B or have backup files for recordings that do not work out at the moment.</p>
-        <p>Teaching has changed my perspective on what constitutes a successful music lesson. Music education does not always have to focus on perfect technique. I would always encourage students to sing on pitch and play with correct rhythms, but at the end of the day, I would love to see students having fun, achieving a musical objective, or experiencing live music.</p>
+        <ul class="teaching-reflections">
+          <li>Through teaching at Charnock Road Elementary School, I learned the importance of adapting activities to accommodate students with different abilities. Some students with special needs may benefit from additional attention or tangible learning materials, such as scarves or musical instruments.</li>
+          <li>Students tend to be more engaged with activities that are challenging but still achievable, as a teacher, it is important to find a balance between the two.</li>
+          <li>Providing opportunities for creativity, such as improvising on an assortment of instruments allows students to explore music and express themselves, while encouraging bonding with their peers and the teacher.</li>
+          <li>I realized that people approach music differently. Even at a young age, children already have their own musical preferences, some prefer more mellow instruments while others love the bright sounds of the violin. Therefore, it is important to expose them to different genres and musical experiences.</li>
+          <li>I learned that classroom management does not necessarily mean that every student needs to be completely focused at all times. Students' attention and energy levels can vary from day to day, even when teaching the same group of students. For me, my goal is to always keep 85% to 90% of the students engaged.</li>
+          <li>I learned the importance of being flexible as a teacher and adjusting activities and expectations according to students' responses and needs.</li>
+          <li>Sometimes technology fails! It is important to have a plan B or have backup files for recordings that do not work out at the moment.</li>
+          <li>Teaching has changed my perspective on what constitutes a successful music lesson. Music education does not always have to focus on perfect technique. I would always encourage students to sing on pitch and play with correct rhythms, but at the end of the day, I would love to see students having fun, achieving a musical objective, or experiencing live music.</li>
+        </ul>
       </section>
     </div>
     <section class="philosophy-references" aria-labelledby="references-title">
@@ -44,7 +46,28 @@ import Layout from '../layouts/Layout.astro';
   .philosophy-section h2 {
     margin-bottom: 15px;
   }
+  .teaching-reflections {
+    margin: 0;
+    padding-inline-start: 1.35em;
+    list-style: disc;
+    font-size: 14px;
+    line-height: 1.85;
+    color: #4b555e;
+  }
+  .teaching-reflections li {
+    padding-inline-start: 0.3em;
+  }
+  .teaching-reflections li + li {
+    margin-top: 12px;
+  }
+  .teaching-reflections li::marker {
+    color: var(--pink);
+  }
   @media (max-width: 600px) {
+    .teaching-reflections {
+      font-size: 13.5px;
+      line-height: 1.8;
+    }
     .philosophy-section + .philosophy-section {
       margin-top: 27px;
       padding-top: 22px;
